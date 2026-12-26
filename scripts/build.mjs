@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(readFileSync(join(root, "data/tools.json"), "utf8"));
 const dist = join(root, "dist");
 mkdirSync(dist, { recursive: true });
+for (const file of ["share.png", "_headers"]) copyFileSync(join(root, "public", file), join(dist, file));
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -80,9 +81,10 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(data.meta.title)} · Image, Video, 3D, Text and Audio · Nov 2026</title>
+<title>${esc(data.meta.title)}</title>
 <meta name="description" content="${esc(data.meta.description)}">
 <link rel="canonical" href="${esc(data.meta.site_url)}/">
+<meta property="og:image" content="https://tools.freeaivideo.app/share.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(data.meta.title)}">
 <meta property="og:description" content="${esc(data.meta.description)}">
