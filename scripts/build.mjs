@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(readFileSync(join(root, "data/tools.json"), "utf8"));
 const dist = join(root, "dist");
 mkdirSync(dist, { recursive: true });
-for (const file of ["share.png", "_headers"]) copyFileSync(join(root, "public", file), join(dist, file));
+for (const file of ["share.png", "_headers", "privacy.html", "terms.html"]) copyFileSync(join(root, "public", file), join(dist, file));
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -184,6 +184,7 @@ ${sections}
 </div>
 <footer>
   <p>Data: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · Code: <a href="${esc(data.meta.repo_url)}" target="_blank" rel="noopener">MIT</a> · Related: <a href="https://www.freeaivideo.app" target="_blank" rel="noopener">Freeaivideo, our free AI video generator</a></p>
+<p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
 </footer>
 </main>
 </body>
